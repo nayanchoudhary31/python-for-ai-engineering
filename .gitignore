@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Development cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Build
+dist/
+build/
+*.egg-info/
