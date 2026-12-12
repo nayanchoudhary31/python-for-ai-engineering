@@ -20,3 +20,13 @@ __pycache__/
 dist/
 build/
 *.egg-info/
+
+# Local tools and configurations
+.aws/
+.agents/
+.codex/
+
+# IDE local configuration
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
