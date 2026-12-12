@@ -41,3 +41,37 @@ cleaned_text = " ".join(raw_text.split())
 - Text normalization
 - Document previews
 - Text chunking
+
+## 1.3 Python Collections
+
+### List
+- Ordered and mutable collection.
+- Allows duplicate elements.
+- Methods: append, extend, insert, remove, pop.
+- AI use: document chunks, messages, embeddings.
+
+### Dictionary
+- Mutable key-value collection.
+- Unique, hashable keys.
+- Methods: get, keys, values, items, pop.
+- AI use: metadata, API responses, configurations.
+
+### Tuple
+- Ordered and immutable collection.
+- Supports unpacking.
+- AI use: search results and fixed records.
+
+### Set
+- Mutable collection of unique, hashable elements.
+- No guaranteed ordering or indexing.
+- Intersection: &
+- Union: |
+- Difference: -
+- AI use: deduplication and membership checking.
+
+### Important
+- List mutation methods generally return None.
+- Missing dictionary keys raise KeyError.
+- get() provides safe dictionary access.
+- Empty set: set(), not {}.
+- Nested collections represent structured AI data.
