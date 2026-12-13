@@ -75,3 +75,37 @@ cleaned_text = " ".join(raw_text.split())
 - get() provides safe dictionary access.
 - Empty set: set(), not {}.
 - Nested collections represent structured AI data.
+
+## 1.4 Conditions and Loops
+
+### Conditions
+- if, elif, else for decision making.
+- Logical operators: and, or, not.
+- Python uses indentation instead of braces.
+- Empty collections are falsy.
+
+### Loops
+- for: Iterate over collections.
+- while: Repeat while a condition is true.
+- enumerate(): Access index and value.
+- range(start, stop, step): Integer sequence.
+- range stop value is exclusive.
+
+### Loop Control
+- break: Terminate the entire loop.
+- continue: Skip the current iteration.
+
+### AI Use Cases
+- Document authorization checks.
+- Similarity threshold filtering.
+- Text chunking.
+- Search result ranking.
+- Context selection.
+- Bounded API retries.
+
+### Interview Concepts
+- break vs continue.
+- for vs while.
+- enumerate vs range.
+- Truthy and falsy values.
+- Short-circuit evaluation.
