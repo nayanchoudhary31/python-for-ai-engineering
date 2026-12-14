@@ -2,6 +2,10 @@ import pytest
 
 from python_for_ai_engineering.document_engine.chunker import chunk_text
 from python_for_ai_engineering.document_engine.models import RawDocument
+from python_for_ai_engineering.document_engine.pipeline import (
+    process_document,
+    process_documents,
+)
 from python_for_ai_engineering.document_engine.text_processor import (
     clean_text,
     count_words,
@@ -152,3 +156,117 @@ def test_no_redundant_chunk() -> None:
     )
 
     assert len(chunks) == 1
+
+
+def test_process_valid_document() -> None:
+    document: RawDocument = {
+        "id": "doc_1",
+        "name": " POLICY.PDF ",
+        "text": " Python   is useful for building AI applications ",
+        "tags": ["AI", "ai", "Python", ""],
+    }
+
+    result = process_document(
+        document,
+        chunk_size=4,
+        overlap=1,
+    )
+
+    assert result is not None
+    assert result["id"] == "doc_1"
+    assert result["name"] == "policy.pdf"
+    assert result["word_count"] == 7
+    assert result["chunk_count"] == 2
+    assert result["tags"] == ["ai", "python"]
+    assert result["cleaned_text"] == ("Python is useful for building AI applications")
+    assert len(result["chunks"]) == 2
+    assert result["chunks"][0]["document_id"] == "doc_1"
+
+
+def test_process_invalid_document() -> None:
+    document: RawDocument = {
+        "id": "doc_1",
+        "name": "policy.pdf",
+        "text": "   ",
+        "tags": ["hr"],
+    }
+
+    assert process_document(document) is None
+
+
+def test_process_multiple_documents() -> None:
+    documents: list[RawDocument] = [
+        {
+            "id": "doc_1",
+            "name": "policy.pdf",
+            "text": "One two three four five six seven",
+            "tags": ["HR", "policy"],
+        },
+        {
+            "id": "doc_2",
+            "name": "leave.txt",
+            "text": "Employees receive paid leaves",
+            "tags": ["hr", "Leave"],
+        },
+        {
+            "id": "doc_3",
+            "name": "empty.pdf",
+            "text": "",
+            "tags": ["invalid"],
+        },
+    ]
+
+    result = process_documents(
+        documents,
+        chunk_size=4,
+        overlap=1,
+    )
+
+    assert result["total_documents"] == 3
+    assert result["processed_count"] == 2
+    assert result["rejected_count"] == 1
+    assert result["total_chunks"] == 3
+    assert result["rejected_ids"] == ["doc_3"]
+    assert result["unique_tags"] == ["hr", "leave", "policy"]
+    assert len(result["documents"]) == 2
+
+
+def test_process_empty_batch() -> None:
+    result = process_documents([])
+
+    assert result == {
+        "total_documents": 0,
+        "processed_count": 0,
+        "rejected_count": 0,
+        "total_chunks": 0,
+        "unique_tags": [],
+        "documents": [],
+        "rejected_ids": [],
+    }
+
+
+def test_process_all_rejected_documents() -> None:
+    documents: list[RawDocument] = [
+        {
+            "id": "doc_1",
+            "name": "image.png",
+            "text": "Sample content",
+            "tags": ["image"],
+        },
+        {
+            "id": "doc_2",
+            "name": "empty.pdf",
+            "text": "",
+            "tags": ["policy"],
+        },
+    ]
+
+    result = process_documents(documents)
+
+    assert result["total_documents"] == 2
+    assert result["processed_count"] == 0
+    assert result["rejected_count"] == 2
+    assert result["total_chunks"] == 0
+    assert result["unique_tags"] == []
+    assert result["documents"] == []
+    assert result["rejected_ids"] == ["doc_1", "doc_2"]

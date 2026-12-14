@@ -66,3 +66,78 @@ Validation → Normalization → Chunking → Metadata
 - Words are not LLM tokens.
 - Fixed-size chunks can break sentences.
 - Overlap increases duplicate content.
+
+## Document Processing Pipeline
+
+### Orchestration
+Coordinates independent processing modules in a defined sequence.
+
+### Single Document Processing
+Validation → Normalization → Chunking → Statistics
+
+### Batch Processing
+- Iterate over documents.
+- Process each document independently.
+- Track accepted and rejected documents.
+- Aggregate chunk counts and unique tags.
+
+### Python Concepts
+- Union return types
+- Guard clauses
+- Function composition
+- Nested loops
+- Set comprehensions
+- Generator expressions
+- sum() and len()
+
+### Engineering Principles
+- Separation of concerns
+- Reusability
+- Input validation
+- Deterministic output
+- Edge-case handling
+
+### Limitations
+- Synchronous, in-memory processing.
+- No persistent storage or embeddings.
+- No structured error reporting.
+- No tenant isolation.
+
+## Final Project Assessment
+
+- Status: Implementation completed
+- Coding score: 44/50 (88%)
+- Automated tests: 20/20 passed
+- Python version: 3.12.16
+
+## Key Learnings
+
+- Separate validation, transformation and orchestration.
+- Initialize accumulated collections outside loops.
+- Distinguish current elements from collections.
+- Use guard clauses for invalid inputs.
+- Use generator expressions for aggregation.
+- Use sets for deduplication.
+- Validate boundary conditions before iteration.
+- Maintain TypedDict contracts consistently.
+
+## Mistakes to Revise
+
+- Method reference vs invocation.
+- String length vs word count.
+- AND vs OR in validation.
+- Singular vs plural variable names.
+- Redundant trailing chunks.
+- Incorrect dictionary keys.
+
+## Limitations
+
+- In-memory synchronous processing.
+- No actual PDF extraction.
+- No embeddings or vector retrieval.
+- No runtime schema validation.
+- Test success does not imply full code coverage.
+
+## Next Phase
+
+Day 2 - Intermediate Python for AI Engineering.
