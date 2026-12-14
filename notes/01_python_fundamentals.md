@@ -109,3 +109,38 @@ cleaned_text = " ".join(raw_text.split())
 - enumerate vs range.
 - Truthy and falsy values.
 - Short-circuit evaluation.
+
+## 1.5 Functions and Type Hints
+
+### Functions
+- def: Define a reusable function.
+- Parameters: Variables in function definitions.
+- Arguments: Values passed during function calls.
+- return: Send a result back to the caller.
+- Functions without a return value return None.
+
+### Arguments
+- Positional arguments depend on order.
+- Keyword arguments use parameter names.
+- Default arguments provide fallback values.
+- Avoid mutable default arguments.
+
+### Type Hints
+- def clean_text(text: str) -> str:
+- list[str]: List of strings.
+- str | None: Optional string.
+- TypedDict: Typed dictionary structure.
+- Type hints do not enforce runtime validation.
+
+### Scope
+- Local variables belong to a function.
+- Global variables belong to module scope.
+- Prefer explicit parameters over global dependencies.
+
+### AI Use Cases
+- Document cleaning
+- Chunk generation
+- Similarity filtering
+- Authorization checks
+- Reusable retrieval pipelines
+- Independent unit testing
