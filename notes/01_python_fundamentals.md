@@ -144,3 +144,40 @@ cleaned_text = " ".join(raw_text.split())
 - Authorization checks
 - Reusable retrieval pipelines
 - Independent unit testing
+
+## 1.6 Python Comprehensions
+
+### List Comprehension
+- Transformation:
+  [expression for item in items]
+- Filtering:
+  [item for item in items if condition]
+- Transformation with filtering:
+  [expression for item in items if condition]
+
+### Dictionary Comprehension
+- {key: value for item in items}
+- Duplicate keys overwrite previous values.
+
+### Set Comprehension
+- {expression for item in items}
+- Automatically removes duplicates.
+
+### Conditional Transformation
+- [a if condition else b for item in items]
+- Preserves collection length.
+
+### Important
+- Comprehensions create new collections.
+- Filtering uses positive inclusion conditions.
+- Nested objects are not automatically deep copied.
+- Prefer normal loops for complex logic.
+- Comprehensions do not support break.
+
+### AI Use Cases
+- Document filtering
+- Metadata transformation
+- Similarity score processing
+- Document lookup dictionaries
+- Unique tags and IDs
+- RAG context preparation
