@@ -1,6 +1,7 @@
 import pytest
 
 from python_for_ai_engineering.document_engine.chunker import chunk_text
+from python_for_ai_engineering.document_engine.exceptions import EmptyDocumentError
 from python_for_ai_engineering.document_engine.models import RawDocument
 from python_for_ai_engineering.document_engine.pipeline import (
     process_document,
@@ -191,7 +192,8 @@ def test_process_invalid_document() -> None:
         "tags": ["hr"],
     }
 
-    assert process_document(document) is None
+    with pytest.raises(EmptyDocumentError, match="Document text cannot be empty"):
+        process_document(document)
 
 
 def test_process_multiple_documents() -> None:
@@ -241,6 +243,7 @@ def test_process_empty_batch() -> None:
         "total_chunks": 0,
         "unique_tags": [],
         "documents": [],
+        "rejected_documents":[],
         "rejected_ids": [],
     }
 
@@ -269,4 +272,9 @@ def test_process_all_rejected_documents() -> None:
     assert result["total_chunks"] == 0
     assert result["unique_tags"] == []
     assert result["documents"] == []
+    assert len(result["rejected_documents"]) == 2
+    assert [doc["document_id"] for doc in result["rejected_documents"]] == [
+        "doc_1",
+        "doc_2",
+    ]
     assert result["rejected_ids"] == ["doc_1", "doc_2"]

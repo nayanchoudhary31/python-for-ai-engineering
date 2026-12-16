@@ -1,3 +1,4 @@
+from .exceptions import InvalidChunkConfigError
 from .models import Chunk
 
 
@@ -7,19 +8,13 @@ def chunk_text(
     chunk_size: int = 5,
     overlap: int = 2,
 ) -> list[Chunk]:
-    # TODO: Implement validation
-    if chunk_size <= 0:
-        raise ValueError("Chunk size must be greater than zero")
 
-    if overlap < 0 or overlap >= chunk_size:
-        raise ValueError("Overlap should be positive and greater than chunksize")
-    # TODO: Split text into words
+    validate_chunk_config(chunk_size, overlap)
+
     words = text.split()
-    # TODO: Calculate step size
     step_size = chunk_size - overlap
-    # TODO: Initialize chunks collection
     chunk_list: list[Chunk] = []
-    # TODO: Iterate and create chunks
+
     for start in range(0, len(words), step_size):
         end = start + chunk_size
         chunk_word = words[start:end]
@@ -34,3 +29,17 @@ def chunk_text(
         if end >= len(words):
             break
     return chunk_list
+
+
+def validate_chunk_config(
+    chunk_size: int,
+    overlap: int,
+) -> None:
+
+    if chunk_size <= 0:
+        raise InvalidChunkConfigError("Chunk size must be greater than zero")
+
+    if overlap < 0 or overlap >= chunk_size:
+        raise InvalidChunkConfigError(
+            "Overlap must be non-negative and less than chunk size"
+        )

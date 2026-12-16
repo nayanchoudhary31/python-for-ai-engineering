@@ -25,11 +25,18 @@ class ProcessedDocument(TypedDict):
     chunks: list[Chunk]
 
 
+class RejectedDocument(TypedDict):
+    document_id: str
+    error_code: str
+    message: str
+
+
 class ProcessingResult(TypedDict):
     total_documents: int
     processed_count: int
     rejected_count: int
     total_chunks: int
     unique_tags: list[str]
-    document: list[ProcessedDocument]
+    documents: list[ProcessedDocument]
+    rejected_documents: list[RejectedDocument]
     rejected_ids: list[str]
